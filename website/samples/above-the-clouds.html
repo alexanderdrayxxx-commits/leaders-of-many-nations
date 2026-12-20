@@ -1,0 +1,482 @@
+<title>Above the Clouds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Mulish:wght@400;600&display=swap">
+<style>
+/* Layout: the camera starts inside a heavy grey cloud deck and climbs through it as you scroll, breaking out into warm clear sky above. Content floats in frosted panels on the right; the sky carries the story. Single daylight world by design. */
+:root {
+  --overcast: #b4c0c9;  /* the cloud deck, opening ground */
+  --ink: #1d2932;       /* primary text */
+  --soft: #4d5d68;      /* secondary text */
+  --sky: #5b8fb3;       /* accent, clear-sky blue */
+  --gold: #d79a5e;      /* sunlight above the clouds, used sparingly */
+  --frost: rgba(255,255,255,.62);
+  --line: rgba(29,41,50,.12);
+  --display: "Jost", "Avenir Next", system-ui, sans-serif;
+  --body: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--overcast); color: var(--ink); font: 400 1.05rem/1.68 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(5rem, 13vw, 9rem); }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; margin: 0; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 9.5vw, 7.2rem); }
+h2 { font-size: clamp(2.2rem, 5.2vw, 3.8rem); }
+h3 { font-size: 1.4rem; font-weight: 400; }
+p { margin: 0; }
+.eyebrow { font: 500 .76rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--sky); }
+.lede { font-size: 1.18rem; color: var(--soft); }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+.frost { background: var(--frost); border: 1px solid rgba(255,255,255,.7); border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.6rem); backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1); box-shadow: 0 24px 60px -36px rgba(29,41,50,.45); }
+.right { margin-left: auto; max-width: 34rem; display: grid; gap: 1.3rem; }
+.sample-tag { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font: 500 .68rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); background: var(--frost); border: 1px solid var(--line); padding: .55rem .8rem; border-radius: 999px; backdrop-filter: blur(8px); }
+.altimeter { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(58px + env(safe-area-inset-bottom, 0px)); text-align: right; font: 500 .7rem/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); display: grid; gap: .3rem; }
+.altimeter b { font: 300 1.5rem/1 var(--display); letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .altimeter { display: none; } }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(255,255,255,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.mark { font: 400 1.15rem var(--display); letter-spacing: .02em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+.mark svg { width: 30px; height: 18px; }
+nav { display: flex; gap: 1.4rem; font-size: .9rem; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav .go { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) { nav a:not(.go) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; padding: .85rem 1.4rem; border-radius: 999px; border: 1px solid rgba(29,41,50,.18); background: var(--frost); color: var(--ink); font: 600 .94rem var(--body); text-decoration: none; cursor: pointer; backdrop-filter: blur(8px); transition: background .3s; }
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--ink); color: #f4f7f9; border-color: var(--ink); }
+.btn.primary:hover { background: #31414c; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.hero { padding-block: clamp(6rem, 15vw, 11rem) clamp(5rem, 12vw, 9rem); }
+.hero .stack { display: grid; gap: 1.8rem; max-width: 40rem; }
+.hero .lede { color: #2e3d48; max-width: 32rem; }
+
+.weights { display: grid; }
+.weights div { display: grid; grid-template-columns: 7rem 1fr; gap: .8rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.weights b { font: 500 .76rem/1.9 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.weights span { color: var(--soft); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.pair > div { border-radius: 16px; padding: 1.1rem 1.2rem; display: grid; gap: .3rem; align-content: start; }
+.pair > div:first-child { background: rgba(120,135,148,.18); }
+.pair > div:last-child { background: rgba(255,255,255,.7); }
+.pair p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+
+/* pillars: five clearings, laid out as one row of breaks in the cloud */
+.pillars-head { display: grid; gap: 1.2rem; max-width: 36rem; margin-bottom: 2.5rem; }
+.clearings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.clearing { display: grid; gap: .7rem; align-content: start; padding: 1.4rem 1.2rem; }
+.clearing p { color: var(--soft); font-size: .94rem; }
+.clearing ul { margin: 0; padding: .7rem 0 0; list-style: none; display: grid; gap: .35rem; font-size: .9rem; border-top: 1px solid var(--line); }
+.clearing .tag { font: 500 .66rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 1100px) { .clearings { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .clearings { grid-template-columns: 1fr; } }
+
+.path { display: grid; }
+.step { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.step b { font: 500 .74rem/1.9 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.step.now b { color: var(--gold); }
+.step h3 { font-size: 1.15rem; font-weight: 500; }
+.step p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 480px) { .step { grid-template-columns: 1fr; gap: .2rem; } }
+
+.ways { display: grid; gap: .7rem; }
+.ways div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; }
+.ways b { font-weight: 600; }
+.ways span { color: var(--soft); font-size: .96rem; }
+form { display: grid; gap: .7rem; }
+input, select { font: 400 1rem var(--body); color: var(--ink); background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; width: 100%; }
+#thanks { color: var(--sky); font-weight: 600; }
+
+footer { padding-block: 2.5rem 5rem; background: rgba(255,255,255,.55); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.7); }
+footer .wrap { display: grid; gap: .8rem; }
+footer p { color: var(--soft); font-size: .92rem; max-width: 44rem; }
+footer strong { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sample-tag">Sample C · Above the Clouds</div>
+<div class="altimeter" aria-hidden="true"><span>Altitude</span><b id="alt">0 m</b></div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M3 15h22a4 4 0 0 0 0-8 6 6 0 0 0-11.4-1.6A4.5 4.5 0 0 0 7 9a3 3 0 0 0-4 6z" fill="none" stroke="#1d2932" stroke-width="1.3"/><circle cx="23" cy="4" r="2.4" fill="#d79a5e"/></svg>Leaders of Many Nations</a>
+    <nav aria-label="Sections">
+      <a href="#silence">Why</a>
+      <a href="#pillars">Five pillars</a>
+      <a href="#path">The path</a>
+      <a class="go" href="#join">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">A Nigerian non-profit in formation</span>
+        <h1>Rise through it, together.</h1>
+        <p class="lede">Some seasons feel like flying blind through grey. We are building a brotherhood where men climb out of heaviness side by side: on the pitch, in the game lobby, at the work table and in honest circles. Scroll, and climb with us.</p>
+        <div class="row">
+          <a class="btn primary" href="#join">Join the founding circle</a>
+          <a class="btn" href="#pillars">See the five pillars</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="silence">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">The silence</span>
+        <h2>Many men carry it quietly.</h2>
+        <p class="lede">In Nigeria a man is raised to provide, endure and keep going. When the weight becomes too much, there are few places he can set it down without shame.</p>
+        <p>There are no reliable national numbers on how many Nigerian men live with depression or thoughts of ending their lives. That gap is part of the problem. What we do know is what men say to each other late at night.</p>
+        <div class="weights">
+          <div><b>Work</b><span>Years of effort, and the career still isn't moving.</span></div>
+          <div><b>Money</b><span>Everyone depends on him, and nobody sees the pressure.</span></div>
+          <div><b>Purpose</b><span>He has lost the thread of who he was meant to become.</span></div>
+          <div><b>Friendship</b><span>The brothers he grew up with have scattered.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">Our core idea</span>
+        <h2>Shoulder to shoulder, not face to face.</h2>
+        <p class="lede">Men open up more easily beside someone: running the same road, playing the same match, building toward the same goal. Like the two birds ahead of you, you climb easier in company.</p>
+        <div class="pair">
+          <div><h3>The usual door</h3><p>Clinical rooms, labels and pressure to be vulnerable on day one. Many men never walk through it.</p></div>
+          <div><h3>Our five doors</h3><p>Move, play, build, belong. Circles men already want to join, with care woven in and professional help close by.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap">
+      <div class="pillars-head frost">
+        <span class="eyebrow">What we're building</span>
+        <h2>Five ways through the cloud.</h2>
+        <p class="lede">None of these programmes are running yet. This is the plan we are raising support to deliver, starting with a pilot community in Lagos.</p>
+      </div>
+      <div class="clearings">
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Steady Ground</h3><p>A clear, stigma-free path from "I'm not okay" to the right help, built with licensed professionals.</p><ul><li>Trained peer listeners</li><li>Referral partners for therapy</li><li>Stepped care</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Body in Motion</h3><p>Movement as medicine. Shared physical goals that lift mood and build trust.</p><ul><li>Weekend walks and runs</li><li>Five-a-side football</li><li>Training partners</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>The Lobby</h3><p>A gaming brotherhood where the controller lowers the guard and teammates check in.</p><ul><li>Community game nights</li><li>Friendly tournaments</li><li>Moderated spaces</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Rise Network</h3><p>Practical help with the pressures behind the pain: work, money and the next step.</p><ul><li>Career mentorship</li><li>Financial literacy</li><li>Professional circles</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Reset Cohorts</h3><p>Small groups on a guided journey to rediscover identity, purpose and direction.</p><ul><li>Multi-week cohorts</li><li>Mentors who've walked it</li><li>Brothers for life</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">The path from here</span>
+        <h2>We are still climbing.</h2>
+        <p class="lede">We are taking this slowly and carefully, because the men we serve deserve it done right.</p>
+        <div class="path">
+          <div class="step now"><b>Now</b><div><h3>Founding</h3><p>Registering as a non-profit, gathering a founding circle and building partnerships with clinicians.</p></div></div>
+          <div class="step"><b>Months 1–3</b><div><h3>Pilot community</h3><p>A first group of men in Lagos, meeting through movement, games and circles.</p></div></div>
+          <div class="step"><b>Months 4–6</b><div><h3>Care partners</h3><p>Stepped support and referrals with licensed mental health professionals.</p></div></div>
+          <div class="step"><b>Months 7–12</b><div><h3>Growing reach</h3><p>A digital platform and workplace programmes that bring the brotherhood to more men.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">Walk with us</span>
+        <h2>Be part of the founding circle.</h2>
+        <p class="lede">Every movement starts with a few people who believe early.</p>
+        <div class="ways">
+          <div><b>Follow</b><span>Honest updates on each milestone, a few times a year.</span></div>
+          <div><b>Contribute</b><span>Doctors, therapists, coaches, mentors and gamers who want to help.</span></div>
+          <div><b>Partner</b><span>Funders and organisations backing men's wellbeing in Nigeria from day one.</span></div>
+        </div>
+        <form id="signup">
+          <label class="sr" for="email">Your email</label>
+          <input id="email" type="email" required placeholder="Your email" autocomplete="email">
+          <label class="sr" for="role">How you'd like to join</label>
+          <select id="role"><option>Keep me updated</option><option>I want to contribute skills</option><option>I want to fund or partner</option></select>
+          <button class="btn primary" type="submit">Count me in</button>
+        </form>
+        <p id="thanks" hidden>Thank you. This is a design sample, so nothing was saved yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>We are not providing any services yet.</strong> If you or someone you know is in danger right now, call your local emergency number (112 in Nigeria) or go to the nearest hospital. You don't have to carry this alone.</p>
+    <p>Leaders of Many Nations · A non-profit in formation, Nigeria · © 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+// Shared look: HDR render, bloom on bright light, then a film-style grade (soft highlight roll-off, contrast, tint, vignette, grain).
+// Falls back to a plain render if the post-processing scripts fail to load.
+window.makePost = (renderer, scene, camera, o) => {
+  if (!THREE.EffectComposer || !THREE.UnrealBloomPass || !THREE.ShaderPass) {
+    return { render: () => renderer.render(scene, camera), setSize: () => {}, adapt: () => {}, grade: { uniforms: { uTime: { value: 0 } } }, bloom: {} };
+  }
+  const gl2 = renderer.capabilities.isWebGL2;
+  const rt = gl2 && THREE.WebGLMultisampleRenderTarget // multisampled HDR buffer = smooth edges without an FXAA pass
+    ? Object.assign(new THREE.WebGLMultisampleRenderTarget(2, 2, { type: THREE.HalfFloatType }), { samples: 4 })
+    : new THREE.WebGLRenderTarget(2, 2, { type: gl2 ? THREE.HalfFloatType : THREE.UnsignedByteType });
+  const comp = new THREE.EffectComposer(renderer, rt);
+  comp.addPass(new THREE.RenderPass(scene, camera));
+  const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), o.bloom, o.radius, o.threshold);
+  comp.addPass(bloom);
+  const grade = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
+      uVig: { value: o.vignette }, uGrain: { value: o.grain }, uSat: { value: o.sat }, uCon: { value: o.contrast },
+      uLift: { value: new THREE.Color(o.lift) }, uGain: { value: new THREE.Color(o.gain) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uVig,uGrain,uSat,uCon; uniform vec2 uRes; uniform vec3 uLift,uGain; varying vec2 vUv;
+      float sh(float x){ const float k=.74; return x<k ? x : k+(1.-k)*(1.-exp(-(x-k)/(1.-k))); }
+      void main(){
+        vec3 c=texture2D(tDiffuse,vUv).rgb;
+        c=vec3(sh(c.r),sh(c.g),sh(c.b));
+        float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,uSat);
+        c=mix(c,c*c*(3.-2.*c),uCon);
+        c=c*uGain+uLift*(1.-c);
+        vec2 q=vUv-.5; q.x*=uRes.x/uRes.y*.75; c*=1.-uVig*smoothstep(.2,.9,length(q));
+        float n=fract(sin(dot(gl_FragCoord.xy+fract(uTime)*97.,vec2(12.9898,78.233)))*43758.5453);
+        c+=(n-.5)*uGrain;
+        gl_FragColor=vec4(c,1.); }`
+  });
+  comp.addPass(grade);
+  const setSize = (w, h) => { comp.setPixelRatio(renderer.getPixelRatio()); comp.setSize(w, h); grade.uniforms.uRes.value.set(w, h); };
+  // If the first second runs slow (older phones, laptops on battery), render at a lower resolution instead of stuttering
+  let n = 0, acc = 0;
+  const adapt = dt => {
+    if (n < 0) return; acc += dt;
+    if (++n < 60) return;
+    const pr = renderer.getPixelRatio();
+    if (acc / n > 1 / 40 && pr > .6) { renderer.setPixelRatio(Math.max(.6, pr * .7)); renderer.setSize(innerWidth, innerHeight, false); setSize(innerWidth, innerHeight); n = 0; acc = 0; }
+    else n = -1;
+  };
+  return { render: () => comp.render(), grade, bloom, setSize, adapt };
+};
+</script>
+<script>
+document.getElementById('signup').addEventListener('submit', e => { e.preventDefault(); document.getElementById('thanks').hidden = false; });
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('sky'), altEl = document.getElementById('alt');
+  if (!window.THREE) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 4000);
+  const post = makePost(renderer, scene, camera, { bloom: .55, radius: .7, threshold: .96, vignette: .28, grain: .028, sat: 1.06, contrast: .14, lift: '#0b1220', gain: '#fffaf2' });
+
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const sunDir = new THREE.Vector3(.18, .075, -1).normalize();
+  const NOISE = `float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0., a=.5; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<5;i++){ v+=a*noise(p); p=r*p*2.03; a*=.5; } return v; }`;
+
+  // Shared, scroll-driven palette (grey ceiling -> golden hour above)
+  const U = {
+    uTime: { value: 0 }, uClear: { value: 0 }, uSun: { value: sunDir }, uCam: { value: new THREE.Vector3() },
+    uTop: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uLow: { value: new THREE.Color() },
+    uLit: { value: new THREE.Color() }, uShade: { value: new THREE.Color() }, uFogC: { value: new THREE.Color() },
+    uNear: { value: 25 }, uFar: { value: 190 }, uSeaY: { value: 10 }
+  };
+
+  // Sky dome: layered atmosphere, HDR sun disc with halo, thin high cirrus lit from below
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(3000, 48, 24), new THREE.ShaderMaterial({
+    uniforms: U, side: THREE.BackSide, depthWrite: false,
+    vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform vec3 uTop,uHor,uLow,uSun; uniform float uClear,uTime; varying vec3 vD; ${NOISE}
+      void main(){ vec3 d=normalize(vD); float h=d.y;
+        vec3 c=h>0. ? mix(uHor,uTop,pow(smoothstep(0.,.75,h),.55)) : mix(uHor,uLow,smoothstep(0.,.2,-h));
+        float s=max(dot(d,uSun),0.);
+        c+=uClear*(pow(s,7.)*vec3(.95,.55,.3)*.3 + pow(s,90.)*vec3(1.,.75,.45)*.9 + smoothstep(.9994,.9998,s)*vec3(6.,4.6,3.2));
+        if(h>0.){ vec2 p=d.xz/(h+.12); float ci=fbm(p*vec2(.9,3.2)+vec2(uTime*.004,0.));
+          ci=smoothstep(.52,.85,ci)*smoothstep(.0,.15,h)*(1.-smoothstep(.35,.8,h));
+          vec3 cc=mix(vec3(1.,.72,.6),vec3(1.,.9,.82),smoothstep(0.,.3,h))*(1.+pow(s,6.)*1.5);
+          c=mix(c,cc,ci*.35*uClear); }
+        gl_FragColor=vec4(c,1.); }`
+  })));
+
+  // Sea of clouds: an endless fbm cloud floor, lit by the low sun from above and a grey overcast seen from below
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    uniforms: U, side: THREE.DoubleSide,
+    vertexShader: `varying vec3 vW; void main(){ vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+    fragmentShader: `uniform vec3 uSun,uCam,uLit,uShade,uFogC,uHor; uniform float uTime,uNear,uFar,uSeaY; varying vec3 vW; ${NOISE}
+      void main(){ vec2 p=vW.xz*.018+vec2(uTime*.01,0.);
+        float d=fbm(p), e=.03, dx=fbm(p+vec2(e,0.))-d, dz=fbm(p+vec2(0.,e))-d;
+        float dist=length(vW-uCam), fade=smoothstep(uNear,uFar*3.,dist);
+        vec3 col;
+        if(gl_FrontFacing){
+          vec3 n=normalize(vec3(-dx*mix(28.,4.,fade),1.,-dz*mix(28.,4.,fade)));
+          float lit=clamp(dot(n,normalize(uSun+vec3(0.,.25,0.)))*.9+.1,0.,1.);
+          col=mix(uShade,uLit,clamp(.3+.75*lit*smoothstep(.15,.8,d),0.,1.));
+          col=mix(col,uHor*1.05,fade);
+        } else {
+          col=mix(uShade*.85,uLit,smoothstep(.2,.9,d)*.6+.25);
+          col=mix(col,uFogC,smoothstep(uNear*.5,uFar,dist));
+        }
+        float inside=1.-smoothstep(0.,9.,abs(uCam.y-uSeaY));
+        gl_FragColor=vec4(mix(col,uFogC,inside),1.); }`
+  }));
+  sea.position.y = 10; scene.add(sea);
+
+  // Cumulus puffs: an atlas of 4 shapes, each texel stores a fake surface normal (rg), thickness (b) and density (a)
+  const vn = (x, y) => { const h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return q - Math.floor(q); };
+    const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+    return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v; };
+  const fbm2 = (x, y) => vn(x, y) * .5 + vn(x * 2.1, y * 2.1) * .25 + vn(x * 4.3, y * 4.3) * .15 + vn(x * 8.7, y * 8.7) * .1;
+  const atlas = (() => {
+    const S = 256, A = S * 2, data = new Uint8Array(A * A * 4);
+    for (let cell = 0; cell < 4; cell++) {
+      const ox = (cell % 2) * S, oy = Math.floor(cell / 2) * S, blobs = [];
+      const n = 16 + Math.floor(rnd() * 8);
+      for (let i = 0; i < n; i++) {
+        const u = rnd() * 2 - 1, r = (.13 + rnd() * .14) * (1.15 - Math.abs(u) * .55) * S;
+        blobs.push([S / 2 + u * S * .34, S * (.42 + rnd() * .16) + (1 - Math.abs(u)) * S * .1 * rnd(), r]);
+      }
+      const H = new Float32Array(S * S), N = new Float32Array(S * S);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        let h = 0;
+        for (const [bx, by, br] of blobs) { const dx = x - bx, dy = y - by, q = br * br - dx * dx - dy * dy; if (q > 0) h = Math.max(h, Math.sqrt(q) / S); }
+        const base = 1 - Math.min(1, Math.max(0, (y - S * .5) / (S * .22))) ** .7;
+        H[y * S + x] = h * base;
+        N[y * S + x] = fbm2(x / S * 7 + cell * 13, y / S * 7);
+      }
+      for (let i = 0; i < S * S; i++) H[i] = H[i] * (.62 + .7 * N[i]);
+      for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+        const h = H[y * S + x], gx = (H[y * S + x + 1] - H[y * S + x - 1]) * 30, gy = (H[(y + 1) * S + x] - H[(y - 1) * S + x]) * 30;
+        const l = Math.hypot(gx, gy, 1), k = ((oy + y) * A + ox + x) * 4;
+        data[k] = (-gx / l * .5 + .5) * 255; data[k + 1] = (gy / l * .5 + .5) * 255;
+        data[k + 2] = Math.min(1, h * 6) * 255;
+        data[k + 3] = Math.pow(Math.min(1, Math.max(0, h * 11 - (1 - N[y * S + x]) * .55)), .75) * 255;
+      }
+    }
+    const t = new THREE.DataTexture(data, A, A, THREE.RGBAFormat);
+    t.flipY = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+    return t;
+  })();
+
+  const puffs = [];
+  const N = innerWidth < 700 ? 160 : 240;
+  for (let i = 0; i < N; i++) puffs.push([(rnd() - .5) * 260, -10 + rnd() * 20, -rnd() * 240 + 30, 18 + rnd() * 28, .75 + rnd() * .25, .3 + rnd() * .6]);
+  for (let i = 0; i < 26; i++) puffs.push([(rnd() - .5) * 420, 70 + rnd() * 30, -140 - rnd() * 260, 50 + rnd() * 40, .3, .2]);
+  puffs.sort((a, b) => a[2] - b[2]); // far first, so soft edges blend in the right order
+  const ig = new THREE.InstancedBufferGeometry();
+  ig.index = new THREE.BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1);
+  ig.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3));
+  ig.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2));
+  const iPos = new Float32Array(puffs.length * 3), iDat = new Float32Array(puffs.length * 4), iSc = new Float32Array(puffs.length * 3);
+  puffs.forEach((c, i) => {
+    iPos.set([c[0], c[1], c[2]], i * 3);
+    iSc.set([c[3] * 1.5, c[3] * .9, c[5]], i * 3);
+    iDat.set([i % 4, rnd() < .5 ? 1 : -1, c[4], (.78 + .22 * Math.min(1, Math.max(0, (c[1] + 10) / 20))) * (.88 + rnd() * .14)], i * 4);
+  });
+  ig.setAttribute('iPos', new THREE.InstancedBufferAttribute(iPos, 3));
+  ig.setAttribute('iSc', new THREE.InstancedBufferAttribute(iSc, 3));
+  ig.setAttribute('iDat', new THREE.InstancedBufferAttribute(iDat, 4));
+  ig.instanceCount = puffs.length;
+  const cloudU = Object.assign({ uAtlas: { value: atlas }, uSunV: { value: new THREE.Vector3() } }, U);
+  const cloudMesh = new THREE.Mesh(ig, new THREE.ShaderMaterial({
+    uniforms: cloudU, transparent: true, depthWrite: false,
+    vertexShader: `attribute vec3 iPos,iSc; attribute vec4 iDat; uniform float uTime; varying vec2 vUv; varying vec3 vV; varying float vOp,vShade,vFlip,vWy;
+      void main(){ vec3 c=iPos; c.x=mod(c.x+uTime*iSc.z+150.,300.)-150.;
+        vec4 mv=modelViewMatrix*vec4(c,1.); mv.xy+=position.xy*iSc.xy;
+        vec2 uv0=vec2(iDat.y>0.?uv.x:1.-uv.x,uv.y);
+        vUv=(uv0+vec2(mod(iDat.x,2.),floor(iDat.x/2.)))*.5; vFlip=iDat.y;
+        vOp=iDat.z; vShade=iDat.w; vWy=c.y+position.y*iSc.y; vV=mv.xyz; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform sampler2D uAtlas; uniform vec3 uSunV,uLit,uShade,uFogC,uTop; uniform float uNear,uFar,uClear,uSeaY; uniform vec3 uCam; varying vec2 vUv; varying vec3 vV; varying float vOp,vShade,vFlip,vWy;
+      void main(){ vec4 t=texture2D(uAtlas,vUv); float a=t.a*vOp;
+        if(uCam.y>uSeaY) a*=smoothstep(uSeaY-1.,uSeaY+9.,vWy); // melt into the cloud floor instead of a hard cut if(a<.004) discard;
+        vec3 n=vec3((t.r*2.-1.)*vFlip,t.g*2.-1.,0.); n.z=sqrt(max(0.,1.-dot(n.xy,n.xy)));
+        float wrap=clamp(dot(n,uSunV)*.5+.5,0.,1.), up=n.y*.5+.5;
+        vec3 col=mix(uShade,uLit,clamp(wrap*.5+up*.75-.2,0.,1.))*vShade + uTop*max(n.y,0.)*.1;
+        col+=uLit*pow(1.-n.z,3.)*.3*uClear;   // rim light on the curled edges
+        float toward=pow(max(dot(normalize(vV),uSunV),0.),14.);
+        col+=uLit*toward*pow(1.-t.b,2.)*1.2*uClear;   // silver lining where the cloud is thin and backlit
+        col=mix(col,uFogC,smoothstep(uNear,uFar,-vV.z));
+        gl_FragColor=vec4(col,a); }`
+  }));
+  cloudMesh.frustumCulled = false; cloudMesh.renderOrder = 2; scene.add(cloudMesh);
+
+  // Two birds flying together, slightly fogged so they sit in the air
+  const birdGeo = new THREE.BufferGeometry();
+  birdGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0,0,0, -1,0,-.2, 0,0,.5,  0,0,0, 1,0,-.2, 0,0,.5]), 3));
+  const birdMat = new THREE.MeshBasicMaterial({ color: 0x26323c, side: THREE.DoubleSide, transparent: true, opacity: .85 });
+  const birds = [0, 1].map(() => { const b = new THREE.Mesh(birdGeo.clone(), birdMat); b.scale.setScalar(.55); b.renderOrder = 3; scene.add(b); return b; });
+
+  const C = h => new THREE.Color(h);
+  const low = { top: C('#717f8c'), hor: C('#97a3ae'), low: C('#a3aeb7'), lit: C('#f4f6f8'), shade: C('#8592a0'), fog: C('#9aa6b1') };
+  const high = { top: C('#2f66a0'), hor: C('#f6c99c'), low: C('#f3dcc7'), lit: new THREE.Color(1.32, 1.08, .86), shade: C('#77809f'), fog: C('#e9c9b0') };
+  const mixC = (k, a, b) => U[k].value.copy(a).lerp(b, U.uClear.value);
+
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); post.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+  let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  let p = 0, t = 0, last = performance.now();
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt * (reduce ? .2 : 1);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    p += ((max > 0 ? scrollY / max : 0) - p) * .07;
+    const e = p * p * (3 - 2 * p); // ease the climb
+
+    const camY = -14 + e * 60;
+    camera.position.set(mx * 3, camY - my * 1.5, 20 - e * 10);
+    camera.lookAt(mx * 6, camY + 9 - e * 24, -80);
+    camera.updateMatrixWorld();
+
+    const clear = THREE.MathUtils.smoothstep(e, .42, .8); // 0 inside the grey, 1 in clear sky
+    U.uClear.value = clear; U.uTime.value = t; U.uCam.value.copy(camera.position);
+    mixC('uTop', low.top, high.top); mixC('uHor', low.hor, high.hor); mixC('uLow', low.low, high.low);
+    mixC('uLit', low.lit, high.lit); mixC('uShade', low.shade, high.shade); mixC('uFogC', low.fog, high.fog);
+    U.uNear.value = 25 + clear * 45; U.uFar.value = 190 + clear * 260;
+    cloudU.uSunV.value.copy(sunDir).transformDirection(camera.matrixWorldInverse);
+    birdMat.color.set(0x26323c).lerp(U.uFogC.value, .25);
+
+    birds.forEach((b, i) => {
+      const flap = Math.sin(t * 5 + i * .6) * .5;
+      const a = b.geometry.attributes.position;
+      a.setY(1, flap); a.setY(4, flap); a.needsUpdate = true;
+      b.position.set(camera.position.x + (i ? 1.6 : -1.6) + Math.sin(t * .4) * 2, camY + 1.5 + Math.sin(t * .7 + i) * .3, camera.position.z - 16);
+      b.rotation.set(.15, Math.PI, Math.sin(t * .4) * .15);
+    });
+
+    altEl.textContent = Math.round(e * 2400).toLocaleString('en') + ' m';
+    post.grade.uniforms.uTime.value = t;
+    post.adapt(dt);
+    post.render();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>

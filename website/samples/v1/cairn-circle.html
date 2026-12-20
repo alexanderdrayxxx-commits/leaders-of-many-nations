@@ -1,0 +1,405 @@
+<title>Cairn Circle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a daylight clearing with five stone cairns in a ring, one per pillar, and a sixth in the middle that visitors add to. Content sits in a left column; the camera walks the circle to whichever cairn the reader is on. Single daylight world by design. */
+:root {
+  --sky: #d5e4e8;      /* morning sky */
+  --ground: #ece5d8;   /* dry-season earth, also the fog */
+  --ink: #1f2c28;      /* primary text */
+  --soft: #55665f;     /* secondary text */
+  --sage: #5f8a72;     /* accent */
+  --clay: #b8724f;     /* warm accent, used for the hearth and "now" */
+  --paper: rgba(250,248,243,.78);
+  --line: rgba(31,44,40,.12);
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 400 1.05rem/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, #e3ebe6 48%, var(--ground) 62%) fixed var(--ground); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.wrap { width: 100%; max-width: 74rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 32rem; display: grid; gap: 1.4rem; }
+section { padding-block: clamp(4.5rem, 12vw, 8rem); }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; margin: 0; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 8.5vw, 6.2rem); }
+h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+h3 { font-size: 1.45rem; font-weight: 500; letter-spacing: -.01em; }
+p { margin: 0; }
+.eyebrow { font: 600 .74rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--sage); }
+.lede { font-size: 1.18rem; color: var(--soft); }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 6px; }
+.card { background: var(--paper); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; padding: clamp(1.4rem, 3.5vw, 2.2rem); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 50px -30px rgba(31,44,40,.35); }
+.sample-tag { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font: 600 .68rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); background: var(--paper); border: 1px solid var(--line); padding: .55rem .8rem; border-radius: 999px; }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.mark { display: flex; align-items: center; gap: .6rem; font: 500 1.1rem var(--display); color: var(--ink); text-decoration: none; background: var(--paper); padding: .5rem .9rem .5rem .6rem; border-radius: 999px; backdrop-filter: blur(10px); }
+.mark svg { width: 22px; height: 22px; }
+nav { display: flex; gap: .3rem; background: var(--paper); border-radius: 999px; padding: .3rem; backdrop-filter: blur(10px); }
+nav a { color: var(--soft); text-decoration: none; font-size: .88rem; padding: .45rem .85rem; border-radius: 999px; }
+nav a:hover { color: var(--ink); background: rgba(255,255,255,.7); }
+nav .go { background: var(--ink); color: #f6f3ec; }
+nav .go:hover { background: #33443f; color: #fff; }
+@media (max-width: 720px) { nav a:not(.go) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.35rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 .95rem var(--body); text-decoration: none; cursor: pointer; transition: background .25s, transform .25s; }
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--sage); border-color: var(--sage); color: #fbfaf6; }
+.btn.primary:hover { background: #4f7862; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.hero { padding-block: clamp(5rem, 13vw, 9rem) clamp(5rem, 12vw, 9rem); }
+.hero .col { gap: 1.8rem; max-width: 36rem; }
+.hero .lede { max-width: 30rem; color: #3d4c47; }
+
+.weights { display: grid; gap: .9rem; }
+.weights div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.weights b { font: 600 .74rem/1.9 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+.weights span { color: var(--soft); }
+
+.pair { display: grid; gap: .9rem; }
+.pair > div { padding: 1.1rem 1.2rem; border-radius: 14px; background: rgba(255,255,255,.55); display: grid; gap: .3rem; }
+.pair p { color: var(--soft); font-size: .96rem; }
+
+/* pillars: one card per cairn; the camera follows */
+.pillars-intro { padding-bottom: 2rem; }
+.pillar { min-height: 78vh; display: flex; align-items: center; padding-block: 2rem; }
+.pillar .card { display: grid; gap: .9rem; max-width: 30rem; width: 100%; transition: transform .5s, box-shadow .5s; }
+.pillar.active .card { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(31,44,40,.5); }
+.stone-tag { display: flex; align-items: center; gap: .6rem; font: 600 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.stone-tag i { width: 14px; height: 10px; border-radius: 50%; background: var(--c); }
+.pillar ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.pillar li { display: flex; gap: .6rem; align-items: baseline; font-size: .97rem; }
+.pillar li::before { content: ""; flex: none; width: 8px; height: 6px; border-radius: 50%; background: var(--c); transform: translateY(-2px); }
+.planned { justify-self: start; font: 600 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); border: 1px dashed rgba(31,44,40,.3); padding: .4rem .65rem; border-radius: 999px; }
+
+/* path: the roadmap as a real sequence */
+.path { display: grid; gap: 0; margin-top: 2rem; }
+.step { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.step b { font: 600 .78rem/1.8 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.step.now b { color: var(--clay); }
+.step p { color: var(--soft); font-size: .96rem; }
+.step h3 { font-size: 1.15rem; margin-bottom: .2rem; }
+@media (max-width: 480px) { .step { grid-template-columns: 1fr; gap: .2rem; } }
+
+.ways { display: grid; gap: .8rem; }
+.ways div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; }
+.ways b { font-weight: 600; }
+.ways span { color: var(--soft); font-size: .96rem; }
+form { display: grid; gap: .7rem; }
+input, select { font: 400 1rem var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; width: 100%; }
+#thanks { color: var(--sage); font-weight: 500; }
+.count { font: 500 .9rem var(--body); color: var(--soft); }
+.count b { font: 500 1.6rem var(--display); color: var(--ink); margin-right: .3rem; }
+
+footer { padding-block: 2.5rem 5rem; background: rgba(236,229,216,.9); border-top: 1px solid var(--line); }
+footer .wrap { display: grid; gap: .8rem; }
+footer p { color: var(--soft); font-size: .92rem; max-width: 44rem; }
+footer strong { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pillar .card { transition: none; } }
+</style>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="sample-tag">Sample B · Cairn Circle</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="18" rx="8" ry="3" fill="#5f8a72"/><ellipse cx="11" cy="12.5" rx="6" ry="2.6" fill="#b8724f"/><ellipse cx="11" cy="7.5" rx="4" ry="2.2" fill="#7d93a3"/><ellipse cx="11" cy="3.6" rx="2.4" ry="1.6" fill="#1f2c28"/></svg>Leaders of Many Nations</a>
+    <nav aria-label="Sections">
+      <a href="#silence">Why</a>
+      <a href="#pillars">Five pillars</a>
+      <a href="#path">The path</a>
+      <a class="go" href="#join">Add your stone</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" data-view="hero">
+    <div class="wrap">
+      <div class="col">
+        <span class="eyebrow">A Nigerian non-profit in formation</span>
+        <h1>Side by side, men rise.</h1>
+        <p class="lede">A cairn is built one stone at a time, by many hands, to show the next traveller the way. We are building a brotherhood like that: men finding their way out of heaviness together, on the pitch, in the game lobby, at the work table and in honest circles.</p>
+        <div class="row">
+          <a class="btn primary" href="#join">Add your stone</a>
+          <a class="btn" href="#pillars">Walk the circle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="silence" data-view="low">
+    <div class="wrap">
+      <div class="col card">
+        <span class="eyebrow">The silence</span>
+        <h2>Many men carry it quietly.</h2>
+        <p class="lede">In Nigeria a man is raised to provide, endure and keep going. When the weight becomes too much, there are few places he can set it down without shame.</p>
+        <p>There are no reliable national numbers on how many Nigerian men live with depression or thoughts of ending their lives. That gap is part of the problem. What we do know is what men say to each other late at night.</p>
+        <div class="weights">
+          <div><b>Work</b><span>Years of effort, and the career still isn't moving.</span></div>
+          <div><b>Money</b><span>Everyone depends on him, and nobody sees the pressure.</span></div>
+          <div><b>Purpose</b><span>He has lost the thread of who he was meant to become.</span></div>
+          <div><b>Friendship</b><span>The brothers he grew up with have scattered.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="thesis">
+    <div class="wrap">
+      <div class="col card">
+        <span class="eyebrow">Our core idea</span>
+        <h2>Shoulder to shoulder, not face to face.</h2>
+        <p class="lede">Men open up more easily beside someone: running the same road, playing the same match, building toward the same goal. Trust comes first. Words follow.</p>
+        <div class="pair">
+          <div><h3>The usual door</h3><p>Clinical rooms, labels and pressure to be vulnerable on day one. Many men never walk through it.</p></div>
+          <div><h3>Our five doors</h3><p>Move, play, build, belong. Circles men already want to join, with care woven in and professional help close by.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="col pillars-intro" data-view="hero">
+        <span class="eyebrow">What we're building</span>
+        <h2>Five cairns, one circle.</h2>
+        <p class="lede">Each cairn is a way in. None of these programmes are running yet; this is the plan we are raising support to deliver, starting with a pilot community in Lagos.</p>
+      </div>
+      <div class="pillar" data-view="p0" style="--c:#7d93a3"><article class="card">
+        <span class="stone-tag"><i></i>Slate cairn · when it's heavy</span>
+        <h3>Steady Ground</h3>
+        <p>A clear, stigma-free path from "I'm not okay" to the right help, built with licensed mental health professionals.</p>
+        <ul><li>Trained peer listeners</li><li>Referral partners for therapy</li><li>Stepped care, light to intensive</li></ul>
+        <span class="planned">Planned</span>
+      </article></div>
+      <div class="pillar" data-view="p1" style="--c:#c58b6c"><article class="card">
+        <span class="stone-tag"><i></i>Laterite cairn · move</span>
+        <h3>Body in Motion</h3>
+        <p>Movement as medicine. Shared physical goals that lift mood and build trust between men.</p>
+        <ul><li>Weekend walks and runs</li><li>Five-a-side football</li><li>Training partners</li></ul>
+        <span class="planned">Planned</span>
+      </article></div>
+      <div class="pillar" data-view="p2" style="--c:#86a08a"><article class="card">
+        <span class="stone-tag"><i></i>Moss cairn · play</span>
+        <h3>The Lobby</h3>
+        <p>A gaming brotherhood where the controller lowers the guard and teammates check in on each other.</p>
+        <ul><li>Community game nights</li><li>Friendly tournaments</li><li>Moderated, welcoming spaces</li></ul>
+        <span class="planned">Planned</span>
+      </article></div>
+      <div class="pillar" data-view="p3" style="--c:#c4a774"><article class="card">
+        <span class="stone-tag"><i></i>Sandstone cairn · build</span>
+        <h3>Rise Network</h3>
+        <p>Practical help with the pressures behind the pain: work, money and the next step in life.</p>
+        <ul><li>Career and business mentorship</li><li>Financial literacy sessions</li><li>High-trust professional circles</li></ul>
+        <span class="planned">Planned</span>
+      </article></div>
+      <div class="pillar" data-view="p4" style="--c:#9a8a9e"><article class="card">
+        <span class="stone-tag"><i></i>Granite cairn · become</span>
+        <h3>Reset Cohorts</h3>
+        <p>Small groups of men moving through a guided journey to rediscover identity, purpose and direction.</p>
+        <ul><li>Multi-week guided cohorts</li><li>Mentors who have walked the road</li><li>Brothers for life, not for a season</li></ul>
+        <span class="planned">Planned</span>
+      </article></div>
+    </div>
+  </section>
+
+  <section id="path" data-view="aerial">
+    <div class="wrap">
+      <div class="col card">
+        <span class="eyebrow">The path from here</span>
+        <h2>We are laying the first stones.</h2>
+        <p class="lede">We are taking this slowly and carefully, because the men we serve deserve it done right.</p>
+        <div class="path">
+          <div class="step now"><b>Now</b><div><h3>Founding</h3><p>Registering as a non-profit, gathering a founding circle and building partnerships with clinicians.</p></div></div>
+          <div class="step"><b>Months 1–3</b><div><h3>Pilot community</h3><p>A first group of men in Lagos, meeting through movement, games and circles.</p></div></div>
+          <div class="step"><b>Months 4–6</b><div><h3>Care partners</h3><p>Stepped support and referrals with licensed mental health professionals.</p></div></div>
+          <div class="step"><b>Months 7–12</b><div><h3>Growing reach</h3><p>A digital platform and workplace programmes that bring the brotherhood to more men.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" data-view="join">
+    <div class="wrap">
+      <div class="col card">
+        <span class="eyebrow">Walk with us</span>
+        <h2>Add your stone to the centre.</h2>
+        <p class="lede">The cairn in the middle of the circle belongs to the founding circle. Every person who joins early adds to it.</p>
+        <div class="ways">
+          <div><b>Follow</b><span>Honest updates on each milestone, a few times a year.</span></div>
+          <div><b>Contribute</b><span>Doctors, therapists, coaches, mentors and gamers who want to help.</span></div>
+          <div><b>Partner</b><span>Funders and organisations backing men's wellbeing in Nigeria from day one.</span></div>
+        </div>
+        <form id="signup">
+          <label class="sr" for="email">Your email</label>
+          <input id="email" type="email" required placeholder="Your email" autocomplete="email">
+          <label class="sr" for="role">How you'd like to join</label>
+          <select id="role"><option>Keep me updated</option><option>I want to contribute skills</option><option>I want to fund or partner</option></select>
+          <button class="btn primary" type="submit">Place my stone</button>
+        </form>
+        <p class="count"><b id="count">3</b>stones in the founding cairn (sample)</p>
+        <p id="thanks" hidden>Your stone is on the cairn. This is a design sample, so nothing was saved yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>We are not providing any services yet.</strong> If you or someone you know is in danger right now, call your local emergency number (112 in Nigeria) or go to the nearest hospital. You don't have to carry this alone.</p>
+    <p>Leaders of Many Nations · A non-profit in formation, Nigeria · © 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('scene');
+  const count = document.getElementById('count');
+  let addStone = () => {};
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('thanks').hidden = false;
+    count.textContent = +count.textContent + 1;
+    addStone();
+  });
+  if (!window.THREE) return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xece5d8, 26, 72);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+
+  scene.add(new THREE.HemisphereLight(0xe8f1f4, 0xb9a585, .75));
+  const sunL = new THREE.DirectionalLight(0xfff3e2, 1.05);
+  sunL.position.set(-14, 22, 10); sunL.castShadow = true;
+  sunL.shadow.mapSize.set(2048, 2048);
+  Object.assign(sunL.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 70 });
+  sunL.shadow.radius = 6; sunL.shadow.bias = -0.0005;
+  scene.add(sunL);
+
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(90, 72), new THREE.MeshStandardMaterial({ color: 0xd8c9ae, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const R = 9;
+  const path = new THREE.Mesh(new THREE.RingGeometry(R - .9, R + .9, 96), new THREE.MeshStandardMaterial({ color: 0xc9b797, roughness: 1 }));
+  path.rotation.x = -Math.PI / 2; path.position.y = .01; path.receiveShadow = true; scene.add(path);
+
+  // Seeded random so the stones look the same on every visit
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const stoneGeo = new THREE.IcosahedronGeometry(1, 1);
+  { const p = stoneGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = .9 + .1 * Math.sin(x * 4.1 + y * 2.3) * Math.cos(z * 3.7 - y); p.setXYZ(i, x * k, y * k, z * k); } stoneGeo.computeVertexNormals(); }
+
+  const makeCairn = (color, n, x, z, scale) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    const mat = new THREE.MeshStandardMaterial({ color, roughness: .85, flatShading: true, emissive: new THREE.Color(color), emissiveIntensity: 0 });
+    const stones = []; let y = 0;
+    for (let i = 0; i < n; i++) {
+      const s = scale * (1.25 - i * (0.75 / n)), h = s * .55;
+      const m = new THREE.Mesh(stoneGeo, mat);
+      m.scale.set(s * (1 + rnd() * .15), h, s * (.9 + rnd() * .15));
+      m.rotation.y = rnd() * Math.PI; m.rotation.z = (rnd() - .5) * .12;
+      y += h * .95; m.position.y = y; y += h * .8;
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      stones.push({ m, base: m.position.y, ph: rnd() * 6.28 });
+    }
+    return { g, mat, stones, top: y, lift: 0 };
+  };
+
+  const colors = [0x7d93a3, 0xc58b6c, 0x86a08a, 0xc4a774, 0x9a8a9e];
+  const heights = [5, 4, 5, 4, 6];
+  const angles = colors.map((_, i) => i * Math.PI * 2 / 5 - Math.PI / 2);
+  const cairns = colors.map((c, i) => makeCairn(c, heights[i], Math.cos(angles[i]) * R, Math.sin(angles[i]) * R, 1.05));
+
+  // Founding cairn in the centre: visitors add stones to it
+  const centre = makeCairn(0xb8724f, 3, 0, 0, .8);
+  const hearth = new THREE.PointLight(0xffb38a, .6, 14); hearth.position.set(0, 1.2, 0); scene.add(hearth);
+  const falling = [];
+  addStone = () => {
+    const n = centre.stones.length, s = .8 * Math.max(.32, 1.25 - n * .14), h = s * .55;
+    const m = new THREE.Mesh(stoneGeo, centre.mat);
+    m.scale.set(s, h, s * .95); m.rotation.y = rnd() * Math.PI; m.castShadow = true; centre.g.add(m);
+    const target = centre.top + h * .95; centre.top = target + h * .8;
+    m.position.y = target + 10;
+    const st = { m, base: target, ph: rnd() * 6.28 }; centre.stones.push(st); falling.push(st);
+    setView('join');
+  };
+
+  // Dust in the light
+  const dN = 260, dPos = new Float32Array(dN * 3);
+  for (let i = 0; i < dN; i++) { dPos[i*3] = (rnd() - .5) * 50; dPos[i*3+1] = rnd() * 12; dPos[i*3+2] = (rnd() - .5) * 50; }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+  const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xffffff, size: .09, transparent: true, opacity: .7, depthWrite: false }));
+  scene.add(dust);
+
+  // Camera views, one per section
+  let view = 'hero', active = -1;
+  const camPos = new THREE.Vector3(24, 11, 18), camLook = new THREE.Vector3();
+  const tPos = new THREE.Vector3(), tLook = new THREE.Vector3();
+  const viewTarget = (v, t) => {
+    const orbit = (r, h, a, ly) => { tPos.set(Math.cos(a) * r, h, Math.sin(a) * r); tLook.set(0, ly, 0); };
+    if (v === 'hero') orbit(25, 10.5, .9 + t * .04, 1.2);
+    else if (v === 'low') orbit(16, 1.6, 2.1 + t * .03, 2.2);
+    else if (v === 'thesis') orbit(19, 5, 2.9 + t * .03, 1.5);
+    else if (v === 'aerial') { tPos.set(Math.sin(t * .05) * 2, 30, 6 + Math.cos(t * .05) * 2); tLook.set(0, 0, 0); }
+    else if (v === 'join') orbit(13, 6.5, 1.2 + t * .05, 1.6);
+    else { const i = +v.slice(1), a = angles[i] + .32; tPos.set(Math.cos(a) * (R + 13), 5.5, Math.sin(a) * (R + 13)); const c = cairns[i].g.position; tLook.set(c.x, 2.4, c.z); }
+  };
+  const setView = v => { view = v; active = v[0] === 'p' ? +v.slice(1) : -1;
+    document.querySelectorAll('.pillar').forEach(el => el.classList.toggle('active', el.dataset.view === v)); };
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setView(e.target.dataset.view); }), { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('[data-view]').forEach(el => io.observe(el));
+  document.querySelectorAll('.pillar').forEach(el => el.addEventListener('pointerenter', () => setView(el.dataset.view)));
+
+  let offset = 0;
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < 700 ? 55 : 42; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+  let mx = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; });
+
+  let t = 0, last = performance.now();
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt * (reduce ? .2 : 1);
+    viewTarget(view, t);
+    tPos.x += mx * 1.5;
+    const k = reduce ? .12 : .035;
+    camPos.lerp(tPos, k); camLook.lerp(tLook, k);
+    camera.position.copy(camPos); camera.lookAt(camLook);
+
+    // Push the scene right on wide screens so the left text column stays clear
+    const want = innerWidth > 900 ? innerWidth * .2 : 0;
+    offset += (want - offset) * .05;
+    camera.setViewOffset(innerWidth, innerHeight, -offset, 0, innerWidth, innerHeight);
+
+    cairns.forEach((c, i) => {
+      const on = i === active ? 1 : 0;
+      c.lift += (on - c.lift) * .05;
+      c.mat.emissiveIntensity = c.lift * .18;
+      c.stones.forEach((s, j) => {
+        const top = j === c.stones.length - 1;
+        s.m.position.y = s.base + Math.sin(t * .8 + s.ph) * .025 * j + (top ? c.lift * .9 : 0);
+        if (top) s.m.rotation.y += dt * .25 * c.lift;
+      });
+    });
+    falling.forEach((s, i) => { s.m.position.y += (s.base - s.m.position.y) * .08; if (Math.abs(s.m.position.y - s.base) < .002) falling.splice(i, 1); });
+    hearth.intensity = .55 + Math.sin(t * 1.3) * .08 + (view === 'join' ? .4 : 0);
+    dust.rotation.y = t * .01; dust.position.y = Math.sin(t * .2) * .3;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>

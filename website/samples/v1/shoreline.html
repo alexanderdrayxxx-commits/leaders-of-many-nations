@@ -1,0 +1,344 @@
+<title>Shoreline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap">
+<style>
+/* Layout: a late-afternoon beach. Waves wash up the sand on a 10-second breath, and two sets of footprints walk side by side along the waterline; scrolling walks the camera along with them. Content sits in warm frosted panels. Single golden-hour world by design. */
+:root {
+  --sand: #f2e4cf;     /* dry sand, page ground */
+  --ink: #22302e;      /* primary text */
+  --soft: #586763;     /* secondary text */
+  --sea: #1d7482;      /* accent, shallow water */
+  --coral: #d9805f;    /* evening sun, used sparingly */
+  --veil: rgba(255,250,243,.7);
+  --line: rgba(34,48,46,.12);
+  --display: "Outfit", "Avenir Next", system-ui, sans-serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 400 1.05rem/1.68 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#beach { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(4.5rem, 12vw, 8rem); }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; margin: 0; line-height: 1.03; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(3.1rem, 9vw, 6.8rem); }
+h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+h3 { font-size: 1.35rem; font-weight: 400; }
+p { margin: 0; }
+.eyebrow { font: 500 .76rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--sea); }
+.lede { font-size: 1.16rem; color: var(--soft); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; border-radius: 6px; }
+.veil { background: var(--veil); border: 1px solid rgba(255,255,255,.75); border-radius: 22px; padding: clamp(1.4rem, 3.6vw, 2.4rem); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 22px 50px -34px rgba(34,48,46,.5); }
+.col { max-width: 34rem; display: grid; gap: 1.3rem; }
+.sample-tag { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font: 500 .68rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); background: var(--veil); border: 1px solid var(--line); padding: .55rem .8rem; border-radius: 999px; }
+.breath { position: fixed; z-index: 4; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: .6rem; font: 400 .92rem var(--display); color: var(--ink); background: var(--veil); border: 1px solid var(--line); padding: .5rem .9rem .5rem .6rem; border-radius: 999px; backdrop-filter: blur(8px); }
+.breath i { width: 18px; height: 18px; border-radius: 50%; background: var(--sea); opacity: .8; transform: scale(var(--s, .5)); }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(255,250,243,.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.mark { font: 400 1.15rem var(--display); color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: .55rem; }
+.mark svg { width: 28px; height: 16px; }
+nav { display: flex; gap: 1.4rem; font-size: .9rem; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav .go { color: var(--sea); font-weight: 600; }
+@media (max-width: 720px) { nav a:not(.go) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; padding: .85rem 1.4rem; border-radius: 999px; border: 1px solid rgba(34,48,46,.18); background: var(--veil); color: var(--ink); font: 600 .94rem var(--body); text-decoration: none; cursor: pointer; transition: background .3s; }
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--sea); border-color: var(--sea); color: #f6fbfa; }
+.btn.primary:hover { background: #17636f; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.hero { padding-block: clamp(5rem, 12vw, 8.5rem) clamp(10rem, 26vw, 18rem); }
+.hero .col { max-width: 38rem; gap: 1.7rem; }
+.hero .lede { color: #3b4946; max-width: 31rem; }
+
+.weights { display: grid; }
+.weights div { display: grid; grid-template-columns: 6.8rem 1fr; gap: .8rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.weights b { font: 500 .76rem/1.9 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+.weights span { color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.pair > div { border-radius: 16px; padding: 1.1rem 1.2rem; background: rgba(255,255,255,.6); display: grid; gap: .3rem; align-content: start; }
+.pair p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+
+/* pillars: intro plus five cards fill a 3 by 2 grid */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pillars > * { min-width: 0; }
+.pillars .intro { display: grid; gap: 1rem; align-content: start; padding: .5rem .5rem 0 0; }
+.pillar { display: grid; gap: .65rem; align-content: start; }
+.pillar p { color: var(--soft); font-size: .96rem; }
+.pillar ul { margin: 0; padding: .7rem 0 0; list-style: none; display: grid; gap: .35rem; font-size: .92rem; border-top: 1px solid var(--line); }
+.pillar .tag { font: 500 .66rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--coral); }
+@media (max-width: 960px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .pillars { grid-template-columns: 1fr; } }
+
+.path { display: grid; }
+.step { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.step b { font: 500 .74rem/1.9 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.step.now b { color: var(--coral); }
+.step h3 { font-size: 1.15rem; font-weight: 500; }
+.step p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 480px) { .step { grid-template-columns: 1fr; gap: .2rem; } }
+
+.ways { display: grid; gap: .7rem; }
+.ways div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; }
+.ways b { font-weight: 600; }
+.ways span { color: var(--soft); font-size: .96rem; }
+form { display: grid; gap: .7rem; }
+input, select { font: 400 1rem var(--body); color: var(--ink); background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; width: 100%; }
+#thanks { color: var(--sea); font-weight: 600; }
+
+footer { padding-block: 2.5rem 5.5rem; background: rgba(242,228,207,.92); border-top: 1px solid var(--line); }
+footer .wrap { display: grid; gap: .8rem; }
+footer p { color: var(--soft); font-size: .92rem; max-width: 44rem; }
+footer strong { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<canvas id="beach" aria-hidden="true"></canvas>
+<div class="sample-tag">Sample D · Shoreline</div>
+<div class="breath" aria-hidden="true"><i id="dot"></i><span id="cue">Breathe with the waves</span></div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 11c3-4 6-4 9 0s6 4 9 0 6-4 8-1" fill="none" stroke="#1d7482" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="4" r="2.6" fill="#d9805f"/></svg>Leaders of Many Nations</a>
+    <nav aria-label="Sections">
+      <a href="#silence">Why</a>
+      <a href="#pillars">Five pillars</a>
+      <a href="#path">The path</a>
+      <a class="go" href="#join">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="col">
+        <span class="eyebrow">A Nigerian non-profit in formation</span>
+        <h1>Walk it with someone.</h1>
+        <p class="lede">Look down at the sand: two sets of footprints, side by side. We are building a brotherhood where men find their way out of heaviness together, on the pitch, in the game lobby, at the work table and in honest circles.</p>
+        <div class="row">
+          <a class="btn primary" href="#join">Join the founding circle</a>
+          <a class="btn" href="#pillars">See the five pillars</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="silence">
+    <div class="wrap">
+      <div class="col veil">
+        <span class="eyebrow">The silence</span>
+        <h2>Many men carry it quietly.</h2>
+        <p class="lede">In Nigeria a man is raised to provide, endure and keep going. When the weight becomes too much, there are few places he can set it down without shame.</p>
+        <p>There are no reliable national numbers on how many Nigerian men live with depression or thoughts of ending their lives. That gap is part of the problem. What we do know is what men say to each other late at night.</p>
+        <div class="weights">
+          <div><b>Work</b><span>Years of effort, and the career still isn't moving.</span></div>
+          <div><b>Money</b><span>Everyone depends on him, and nobody sees the pressure.</span></div>
+          <div><b>Purpose</b><span>He has lost the thread of who he was meant to become.</span></div>
+          <div><b>Friendship</b><span>The brothers he grew up with have scattered.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="col veil">
+        <span class="eyebrow">Our core idea</span>
+        <h2>Shoulder to shoulder, not face to face.</h2>
+        <p class="lede">Two men walking a beach will say things they'd never say across a table. They open up beside someone: running the same road, playing the same match, building toward the same goal.</p>
+        <div class="pair">
+          <div><h3>The usual door</h3><p>Clinical rooms, labels and pressure to be vulnerable on day one. Many men never walk through it.</p></div>
+          <div><h3>Our five doors</h3><p>Move, play, build, belong. Circles men already want to join, with care woven in and professional help close by.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap pillars">
+      <div class="intro">
+        <span class="eyebrow">What we're building</span>
+        <h2>Five ways in from the water.</h2>
+        <p class="lede">None of these programmes are running yet. This is the plan we are raising support to deliver, starting with a pilot community in Lagos.</p>
+      </div>
+      <article class="pillar veil"><span class="tag">Planned</span><h3>Steady Ground</h3><p>A clear, stigma-free path from "I'm not okay" to the right help, built with licensed mental health professionals.</p><ul><li>Trained peer listeners</li><li>Referral partners for therapy</li><li>Stepped care, light to intensive</li></ul></article>
+      <article class="pillar veil"><span class="tag">Planned</span><h3>Body in Motion</h3><p>Movement as medicine. Shared physical goals that lift mood and build trust between men.</p><ul><li>Weekend walks and runs</li><li>Five-a-side football</li><li>Training partners</li></ul></article>
+      <article class="pillar veil"><span class="tag">Planned</span><h3>The Lobby</h3><p>A gaming brotherhood where the controller lowers the guard and teammates check in on each other.</p><ul><li>Community game nights</li><li>Friendly tournaments</li><li>Moderated, welcoming spaces</li></ul></article>
+      <article class="pillar veil"><span class="tag">Planned</span><h3>Rise Network</h3><p>Practical help with the pressures behind the pain: work, money and the next step in life.</p><ul><li>Career and business mentorship</li><li>Financial literacy sessions</li><li>High-trust professional circles</li></ul></article>
+      <article class="pillar veil"><span class="tag">Planned</span><h3>Reset Cohorts</h3><p>Small groups moving through a guided journey to rediscover identity, purpose and direction.</p><ul><li>Multi-week guided cohorts</li><li>Mentors who have walked the road</li><li>Brothers for life, not for a season</li></ul></article>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="col veil">
+        <span class="eyebrow">The path from here</span>
+        <h2>The first footprints.</h2>
+        <p class="lede">We are taking this slowly and carefully, because the men we serve deserve it done right.</p>
+        <div class="path">
+          <div class="step now"><b>Now</b><div><h3>Founding</h3><p>Registering as a non-profit, gathering a founding circle and building partnerships with clinicians.</p></div></div>
+          <div class="step"><b>Months 1–3</b><div><h3>Pilot community</h3><p>A first group of men in Lagos, meeting through movement, games and circles.</p></div></div>
+          <div class="step"><b>Months 4–6</b><div><h3>Care partners</h3><p>Stepped support and referrals with licensed mental health professionals.</p></div></div>
+          <div class="step"><b>Months 7–12</b><div><h3>Growing reach</h3><p>A digital platform and workplace programmes that bring the brotherhood to more men.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="col veil">
+        <span class="eyebrow">Walk with us</span>
+        <h2>Be part of the founding circle.</h2>
+        <p class="lede">Every movement starts with a few people who believe early.</p>
+        <div class="ways">
+          <div><b>Follow</b><span>Honest updates on each milestone, a few times a year.</span></div>
+          <div><b>Contribute</b><span>Doctors, therapists, coaches, mentors and gamers who want to help.</span></div>
+          <div><b>Partner</b><span>Funders and organisations backing men's wellbeing in Nigeria from day one.</span></div>
+        </div>
+        <form id="signup">
+          <label class="sr" for="email">Your email</label>
+          <input id="email" type="email" required placeholder="Your email" autocomplete="email">
+          <label class="sr" for="role">How you'd like to join</label>
+          <select id="role"><option>Keep me updated</option><option>I want to contribute skills</option><option>I want to fund or partner</option></select>
+          <button class="btn primary" type="submit">Count me in</button>
+        </form>
+        <p id="thanks" hidden>Thank you. This is a design sample, so nothing was saved yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>We are not providing any services yet.</strong> If you or someone you know is in danger right now, call your local emergency number (112 in Nigeria) or go to the nearest hospital. You don't have to carry this alone.</p>
+    <p>Leaders of Many Nations · A non-profit in formation, Nigeria · © 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.getElementById('signup').addEventListener('submit', e => { e.preventDefault(); document.getElementById('thanks').hidden = false; });
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('beach'), cue = document.getElementById('cue'), dot = document.getElementById('dot');
+  if (!window.THREE) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 900);
+  const HORIZON = new THREE.Color('#f3d4b8');
+  scene.fog = new THREE.Fog(HORIZON, 60, 320);
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const sunDir = new THREE.Vector3(.35, .09, -1).normalize();
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sunDir: { value: sunDir } },
+    vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform vec3 sunDir; varying vec3 vD;
+      void main(){ float h=max(vD.y,0.); vec3 c=mix(vec3(.953,.83,.72),vec3(.55,.72,.81),smoothstep(0.,.45,h));
+        float s=max(dot(vD,sunDir),0.); c+=pow(s,900.)*vec3(1.,.9,.75)*1.5+pow(s,10.)*vec3(.95,.55,.35)*.35;
+        gl_FragColor=vec4(c,1.); }`
+  })));
+  scene.add(new THREE.HemisphereLight(0xe9f0f2, 0xd9b58f, .7));
+  const sun = new THREE.DirectionalLight(0xffd7b0, .9); sun.position.copy(sunDir).multiplyScalar(50).setY(20); scene.add(sun);
+
+  // Sand rises gently from the water (negative z is sea, positive z is land)
+  const sandY = (x, z) => z * .09 + .05 * Math.sin(x * .4 + z * .3);
+  const sandGeo = new THREE.PlaneGeometry(500, 110, 250, 70); sandGeo.rotateX(-Math.PI / 2); sandGeo.translate(0, 0, 40);
+  const sp = sandGeo.attributes.position, cols = new Float32Array(sp.count * 3);
+  const dry = new THREE.Color('#ecd6b4'), wet = new THREE.Color('#bf9d76'), tmp = new THREE.Color();
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i), z = sp.getZ(i);
+    sp.setY(i, sandY(x, z) + (z > 6 ? .25 * Math.sin(x * .13) * Math.sin(z * .2) * Math.min(1, (z - 6) / 10) : 0));
+    tmp.copy(wet).lerp(dry, THREE.MathUtils.smoothstep(z, -1, 3.2)).offsetHSL(0, 0, (rnd() - .5) * .025);
+    cols[i*3] = tmp.r; cols[i*3+1] = tmp.g; cols[i*3+2] = tmp.b;
+  }
+  sandGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); sandGeo.computeVertexNormals();
+  scene.add(new THREE.Mesh(sandGeo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+
+  // Sea: waves roll toward shore, the whole water line washes up and down with uWash
+  const water = { uTime: { value: 0 }, uWash: { value: 0 }, sunDir: { value: sunDir }, camPos: { value: new THREE.Vector3() }, fogC: { value: HORIZON } };
+  const waterGeo = new THREE.PlaneGeometry(500, 320, 260, 200); waterGeo.rotateX(-Math.PI / 2); waterGeo.translate(0, 0, -150);
+  scene.add(new THREE.Mesh(waterGeo, new THREE.ShaderMaterial({
+    uniforms: water, transparent: true, extensions: { derivatives: true },
+    vertexShader: `uniform float uTime,uWash; varying vec3 vW; varying float vH;
+      void main(){ vec3 p=position; float near=smoothstep(-70.,-4.,p.z);
+        float roll=sin(p.z*.42-uTime*1.2+sin(p.x*.06)*1.4);
+        float h=roll*.16*(.3+near)+sin(p.x*.5+p.z*.8+uTime*1.7)*.025+sin(p.x*.23-p.z*.4-uTime)*.04;
+        p.y=h+uWash; vH=roll*near; vW=(modelMatrix*vec4(p,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+    fragmentShader: `uniform vec3 sunDir,camPos,fogC; uniform float uTime; varying vec3 vW; varying float vH;
+      void main(){ float sand=vW.z*.09+.05*sin(vW.x*.4+vW.z*.3); float depth=vW.y-sand;
+        if(depth<0.) discard;
+        vec3 n=normalize(cross(dFdx(vW),dFdy(vW))); if(n.y<0.) n=-n;
+        vec3 v=normalize(camPos-vW);
+        vec3 shallow=vec3(.52,.82,.78), deep=vec3(.09,.38,.46);
+        vec3 c=mix(shallow,deep,smoothstep(0.,3.,depth));
+        float fres=pow(1.-max(dot(n,v),0.),3.); c=mix(c,vec3(.97,.84,.73),fres*.65);
+        float spec=pow(max(dot(reflect(-sunDir,n),v),0.),140.); c+=spec*vec3(1.,.85,.65)*1.4;
+        float foam=smoothstep(.16,.0,depth)+smoothstep(.55,.95,vH)*smoothstep(-25.,-3.,vW.z)*.6;
+        foam*=.75+.25*sin(vW.x*3.+uTime*2.)*sin(vW.z*4.);
+        c=mix(c,vec3(1.,.98,.95),clamp(foam,0.,1.));
+        float dist=length(camPos-vW); c=mix(c,fogC,smoothstep(60.,320.,dist));
+        gl_FragColor=vec4(c,mix(.55,1.,smoothstep(0.,.8,depth))); }`
+  })));
+
+  // A few rocks to give scale
+  const rockGeo = new THREE.DodecahedronGeometry(1, 0), rockMat = new THREE.MeshLambertMaterial({ color: 0x7d746a, flatShading: true });
+  for (let i = 0; i < 26; i++) { const r = new THREE.Mesh(rockGeo, rockMat); const x = (rnd() - .5) * 200, z = -3 + rnd() * 22, s = .2 + rnd() * .5;
+    r.position.set(x, sandY(x, z), z); r.scale.set(s * 1.4, s * .7, s); r.rotation.y = rnd() * 6; scene.add(r); }
+
+  // Two sets of footprints, side by side, appear as you scroll
+  const printGeo = new THREE.CircleGeometry(.12, 14); printGeo.rotateX(-Math.PI / 2);
+  const printMat = new THREE.MeshBasicMaterial({ color: 0xa88762, transparent: true, opacity: .55, depthWrite: false });
+  const prints = [];
+  [3.4, 4.6].forEach((zc, w) => {
+    for (let x = -40, k = 0; x < 120; x += .72, k++) {
+      const m = new THREE.Mesh(printGeo, printMat.clone());
+      const z = zc + (k % 2 ? .17 : -.17), xx = x + w * .3;
+      m.position.set(xx, sandY(xx, z) + .015, z); m.scale.set(2.1, 1, 1);
+      m.material.opacity = 0; scene.add(m); prints.push(m);
+    }
+  });
+
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < 700 ? 62 : 50; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+  let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  // The wash follows a breath: 4 seconds up the sand, 6 seconds back
+  let lastCue = '';
+  const wash = s => { const c = s % 10, k = c < 4 ? c / 4 : 1 - (c - 4) / 6, e = .5 - .5 * Math.cos(Math.PI * k);
+    const txt = c < 4 ? 'Breathe in as the wave comes up' : 'Breathe out as it slides back';
+    if (txt !== lastCue) { cue.textContent = txt; lastCue = txt; }
+    dot.style.setProperty('--s', (.45 + e * .55).toFixed(3)); return e; };
+
+  let p = 0, t = 0, last = performance.now();
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt * (reduce ? .25 : 1);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    p += ((max > 0 ? scrollY / max : 0) - p) * .05;
+    const walk = -6 + p * 90;
+    const w = wash(now / 1000);
+    water.uTime.value = t; water.uWash.value = -.32 + w * .34;
+
+    camera.position.set(walk - 9 + mx * 2, 2.3 - my * .6, 10.5);
+    camera.lookAt(walk + 4 + mx * 3, .9, -5);
+    water.camPos.value.copy(camera.position);
+    prints.forEach(m => { const ahead = walk + 3 - m.position.x; m.material.opacity = THREE.MathUtils.clamp(ahead, 0, 1) * .55; });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,340 @@
+<title>Above the Clouds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Mulish:wght@400;600&display=swap">
+<style>
+/* Layout: the camera starts inside a heavy grey cloud deck and climbs through it as you scroll, breaking out into warm clear sky above. Content floats in frosted panels on the right; the sky carries the story. Single daylight world by design. */
+:root {
+  --overcast: #b4c0c9;  /* the cloud deck, opening ground */
+  --ink: #1d2932;       /* primary text */
+  --soft: #4d5d68;      /* secondary text */
+  --sky: #5b8fb3;       /* accent, clear-sky blue */
+  --gold: #d79a5e;      /* sunlight above the clouds, used sparingly */
+  --frost: rgba(255,255,255,.62);
+  --line: rgba(29,41,50,.12);
+  --display: "Jost", "Avenir Next", system-ui, sans-serif;
+  --body: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--overcast); color: var(--ink); font: 400 1.05rem/1.68 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.wrap { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(5rem, 13vw, 9rem); }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; margin: 0; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 9.5vw, 7.2rem); }
+h2 { font-size: clamp(2.2rem, 5.2vw, 3.8rem); }
+h3 { font-size: 1.4rem; font-weight: 400; }
+p { margin: 0; }
+.eyebrow { font: 500 .76rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--sky); }
+.lede { font-size: 1.18rem; color: var(--soft); }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+.frost { background: var(--frost); border: 1px solid rgba(255,255,255,.7); border-radius: 24px; padding: clamp(1.5rem, 4vw, 2.6rem); backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1); box-shadow: 0 24px 60px -36px rgba(29,41,50,.45); }
+.right { margin-left: auto; max-width: 34rem; display: grid; gap: 1.3rem; }
+.sample-tag { position: fixed; z-index: 6; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); font: 500 .68rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); background: var(--frost); border: 1px solid var(--line); padding: .55rem .8rem; border-radius: 999px; backdrop-filter: blur(8px); }
+.altimeter { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(58px + env(safe-area-inset-bottom, 0px)); text-align: right; font: 500 .7rem/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); display: grid; gap: .3rem; }
+.altimeter b { font: 300 1.5rem/1 var(--display); letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .altimeter { display: none; } }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(255,255,255,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.mark { font: 400 1.15rem var(--display); letter-spacing: .02em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+.mark svg { width: 30px; height: 18px; }
+nav { display: flex; gap: 1.4rem; font-size: .9rem; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav .go { color: var(--ink); font-weight: 600; }
+@media (max-width: 720px) { nav a:not(.go) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; padding: .85rem 1.4rem; border-radius: 999px; border: 1px solid rgba(29,41,50,.18); background: var(--frost); color: var(--ink); font: 600 .94rem var(--body); text-decoration: none; cursor: pointer; backdrop-filter: blur(8px); transition: background .3s; }
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--ink); color: #f4f7f9; border-color: var(--ink); }
+.btn.primary:hover { background: #31414c; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.hero { padding-block: clamp(6rem, 15vw, 11rem) clamp(5rem, 12vw, 9rem); }
+.hero .stack { display: grid; gap: 1.8rem; max-width: 40rem; }
+.hero .lede { color: #2e3d48; max-width: 32rem; }
+
+.weights { display: grid; }
+.weights div { display: grid; grid-template-columns: 7rem 1fr; gap: .8rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.weights b { font: 500 .76rem/1.9 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.weights span { color: var(--soft); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.pair > div { border-radius: 16px; padding: 1.1rem 1.2rem; display: grid; gap: .3rem; align-content: start; }
+.pair > div:first-child { background: rgba(120,135,148,.18); }
+.pair > div:last-child { background: rgba(255,255,255,.7); }
+.pair p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+
+/* pillars: five clearings, laid out as one row of breaks in the cloud */
+.pillars-head { display: grid; gap: 1.2rem; max-width: 36rem; margin-bottom: 2.5rem; }
+.clearings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.clearing { display: grid; gap: .7rem; align-content: start; padding: 1.4rem 1.2rem; }
+.clearing p { color: var(--soft); font-size: .94rem; }
+.clearing ul { margin: 0; padding: .7rem 0 0; list-style: none; display: grid; gap: .35rem; font-size: .9rem; border-top: 1px solid var(--line); }
+.clearing .tag { font: 500 .66rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 1100px) { .clearings { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .clearings { grid-template-columns: 1fr; } }
+
+.path { display: grid; }
+.step { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.step b { font: 500 .74rem/1.9 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.step.now b { color: var(--gold); }
+.step h3 { font-size: 1.15rem; font-weight: 500; }
+.step p { color: var(--soft); font-size: .95rem; }
+@media (max-width: 480px) { .step { grid-template-columns: 1fr; gap: .2rem; } }
+
+.ways { display: grid; gap: .7rem; }
+.ways div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem; }
+.ways b { font-weight: 600; }
+.ways span { color: var(--soft); font-size: .96rem; }
+form { display: grid; gap: .7rem; }
+input, select { font: 400 1rem var(--body); color: var(--ink); background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; width: 100%; }
+#thanks { color: var(--sky); font-weight: 600; }
+
+footer { padding-block: 2.5rem 5rem; background: rgba(255,255,255,.55); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.7); }
+footer .wrap { display: grid; gap: .8rem; }
+footer p { color: var(--soft); font-size: .92rem; max-width: 44rem; }
+footer strong { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sample-tag">Sample C · Above the Clouds</div>
+<div class="altimeter" aria-hidden="true"><span>Altitude</span><b id="alt">0 m</b></div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M3 15h22a4 4 0 0 0 0-8 6 6 0 0 0-11.4-1.6A4.5 4.5 0 0 0 7 9a3 3 0 0 0-4 6z" fill="none" stroke="#1d2932" stroke-width="1.3"/><circle cx="23" cy="4" r="2.4" fill="#d79a5e"/></svg>Leaders of Many Nations</a>
+    <nav aria-label="Sections">
+      <a href="#silence">Why</a>
+      <a href="#pillars">Five pillars</a>
+      <a href="#path">The path</a>
+      <a class="go" href="#join">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <span class="eyebrow">A Nigerian non-profit in formation</span>
+        <h1>Rise through it, together.</h1>
+        <p class="lede">Some seasons feel like flying blind through grey. We are building a brotherhood where men climb out of heaviness side by side: on the pitch, in the game lobby, at the work table and in honest circles. Scroll, and climb with us.</p>
+        <div class="row">
+          <a class="btn primary" href="#join">Join the founding circle</a>
+          <a class="btn" href="#pillars">See the five pillars</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="silence">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">The silence</span>
+        <h2>Many men carry it quietly.</h2>
+        <p class="lede">In Nigeria a man is raised to provide, endure and keep going. When the weight becomes too much, there are few places he can set it down without shame.</p>
+        <p>There are no reliable national numbers on how many Nigerian men live with depression or thoughts of ending their lives. That gap is part of the problem. What we do know is what men say to each other late at night.</p>
+        <div class="weights">
+          <div><b>Work</b><span>Years of effort, and the career still isn't moving.</span></div>
+          <div><b>Money</b><span>Everyone depends on him, and nobody sees the pressure.</span></div>
+          <div><b>Purpose</b><span>He has lost the thread of who he was meant to become.</span></div>
+          <div><b>Friendship</b><span>The brothers he grew up with have scattered.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">Our core idea</span>
+        <h2>Shoulder to shoulder, not face to face.</h2>
+        <p class="lede">Men open up more easily beside someone: running the same road, playing the same match, building toward the same goal. Like the two birds ahead of you, you climb easier in company.</p>
+        <div class="pair">
+          <div><h3>The usual door</h3><p>Clinical rooms, labels and pressure to be vulnerable on day one. Many men never walk through it.</p></div>
+          <div><h3>Our five doors</h3><p>Move, play, build, belong. Circles men already want to join, with care woven in and professional help close by.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="wrap">
+      <div class="pillars-head frost">
+        <span class="eyebrow">What we're building</span>
+        <h2>Five ways through the cloud.</h2>
+        <p class="lede">None of these programmes are running yet. This is the plan we are raising support to deliver, starting with a pilot community in Lagos.</p>
+      </div>
+      <div class="clearings">
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Steady Ground</h3><p>A clear, stigma-free path from "I'm not okay" to the right help, built with licensed professionals.</p><ul><li>Trained peer listeners</li><li>Referral partners for therapy</li><li>Stepped care</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Body in Motion</h3><p>Movement as medicine. Shared physical goals that lift mood and build trust.</p><ul><li>Weekend walks and runs</li><li>Five-a-side football</li><li>Training partners</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>The Lobby</h3><p>A gaming brotherhood where the controller lowers the guard and teammates check in.</p><ul><li>Community game nights</li><li>Friendly tournaments</li><li>Moderated spaces</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Rise Network</h3><p>Practical help with the pressures behind the pain: work, money and the next step.</p><ul><li>Career mentorship</li><li>Financial literacy</li><li>Professional circles</li></ul></article>
+        <article class="clearing frost"><span class="tag">Planned</span><h3>Reset Cohorts</h3><p>Small groups on a guided journey to rediscover identity, purpose and direction.</p><ul><li>Multi-week cohorts</li><li>Mentors who've walked it</li><li>Brothers for life</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">The path from here</span>
+        <h2>We are still climbing.</h2>
+        <p class="lede">We are taking this slowly and carefully, because the men we serve deserve it done right.</p>
+        <div class="path">
+          <div class="step now"><b>Now</b><div><h3>Founding</h3><p>Registering as a non-profit, gathering a founding circle and building partnerships with clinicians.</p></div></div>
+          <div class="step"><b>Months 1–3</b><div><h3>Pilot community</h3><p>A first group of men in Lagos, meeting through movement, games and circles.</p></div></div>
+          <div class="step"><b>Months 4–6</b><div><h3>Care partners</h3><p>Stepped support and referrals with licensed mental health professionals.</p></div></div>
+          <div class="step"><b>Months 7–12</b><div><h3>Growing reach</h3><p>A digital platform and workplace programmes that bring the brotherhood to more men.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="right frost">
+        <span class="eyebrow">Walk with us</span>
+        <h2>Be part of the founding circle.</h2>
+        <p class="lede">Every movement starts with a few people who believe early.</p>
+        <div class="ways">
+          <div><b>Follow</b><span>Honest updates on each milestone, a few times a year.</span></div>
+          <div><b>Contribute</b><span>Doctors, therapists, coaches, mentors and gamers who want to help.</span></div>
+          <div><b>Partner</b><span>Funders and organisations backing men's wellbeing in Nigeria from day one.</span></div>
+        </div>
+        <form id="signup">
+          <label class="sr" for="email">Your email</label>
+          <input id="email" type="email" required placeholder="Your email" autocomplete="email">
+          <label class="sr" for="role">How you'd like to join</label>
+          <select id="role"><option>Keep me updated</option><option>I want to contribute skills</option><option>I want to fund or partner</option></select>
+          <button class="btn primary" type="submit">Count me in</button>
+        </form>
+        <p id="thanks" hidden>Thank you. This is a design sample, so nothing was saved yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>We are not providing any services yet.</strong> If you or someone you know is in danger right now, call your local emergency number (112 in Nigeria) or go to the nearest hospital. You don't have to carry this alone.</p>
+    <p>Leaders of Many Nations · A non-profit in formation, Nigeria · © 2026</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.getElementById('signup').addEventListener('submit', e => { e.preventDefault(); document.getElementById('thanks').hidden = false; });
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('sky'), altEl = document.getElementById('alt');
+  if (!window.THREE) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 900);
+
+  // Seeded random so the sky looks the same every visit
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // Sky dome: gradient that warms as we climb
+  const skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, low: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0, .12, -1).normalize() }, sunAmt: { value: 0 } };
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.ShaderMaterial({
+    uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform vec3 top,mid,low,sunDir; uniform float sunAmt; varying vec3 vD;
+      void main(){ float h=vD.y; vec3 c=h>0.?mix(mid,top,smoothstep(0.,.6,h)):mix(mid,low,smoothstep(0.,.3,-h));
+        float s=max(dot(vD,sunDir),0.); c+=sunAmt*(pow(s,600.)*1.2+pow(s,12.)*.35)*vec3(1.,.82,.6);
+        gl_FragColor=vec4(c,1.); }`
+  })));
+
+  // Cloud puff textures drawn from overlapping soft circles
+  const puff = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    for (let i = 0; i < 26; i++) {
+      const x = 128 + (rnd() - .5) * 120, y = 140 + (rnd() - .5) * 60, r = 30 + rnd() * 55;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.6, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    }
+    return new THREE.CanvasTexture(c);
+  };
+  const tex = [puff(), puff(), puff()];
+
+  const clouds = [];
+  const addCloud = (x, y, z, s, op) => {
+    const m = new THREE.SpriteMaterial({ map: tex[clouds.length % 3], transparent: true, depthWrite: false, opacity: op, fog: true });
+    const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(s * 1.6, s, 1);
+    scene.add(sp); clouds.push({ sp, y, drift: .3 + rnd() * .6 });
+  };
+  const N = innerWidth < 700 ? 170 : 260;
+  for (let i = 0; i < N; i++) addCloud((rnd() - .5) * 220, -6 + rnd() * 20, -rnd() * 220 + 30, 16 + rnd() * 26, .7 + rnd() * .3); // the deck
+  for (let i = 0; i < 30; i++) addCloud((rnd() - .5) * 400, 70 + rnd() * 30, -120 - rnd() * 260, 40 + rnd() * 40, .35); // high wisps
+
+  // Two birds flying together
+  const birdGeo = new THREE.BufferGeometry();
+  birdGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0,0,0, -1,0,-.2, 0,0,.5,  0,0,0, 1,0,-.2, 0,0,.5]), 3));
+  const birdMat = new THREE.MeshBasicMaterial({ color: 0x2a3a46, side: THREE.DoubleSide, fog: false });
+  const birds = [0, 1].map(() => { const b = new THREE.Mesh(birdGeo.clone(), birdMat); b.scale.setScalar(.55); scene.add(b); return b; });
+
+  const fogC = new THREE.Color();
+  scene.fog = new THREE.Fog(0xb4c0c9, 4, 60);
+  const C = (h) => new THREE.Color(h);
+  const low = { top: C('#7f8d9a'), mid: C('#8d9aa6'), low: C('#98a4ae'), cloud: C('#eef1f3') };
+  const high = { top: C('#4f86b0'), mid: C('#f1d6bb'), low: C('#ffffff'), cloud: C('#fff8f0') };
+  const cloudCol = new THREE.Color();
+
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+  let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  let p = 0, t = 0, last = performance.now();
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt * (reduce ? .2 : 1);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    p += ((max > 0 ? scrollY / max : 0) - p) * .07;
+    const e = p * p * (3 - 2 * p); // ease the climb
+
+    const camY = -14 + e * 60;
+    camera.position.set(mx * 3, camY - my * 1.5, 20 - e * 10);
+    camera.lookAt(mx * 6, camY + 9 - e * 24, -80);
+
+    const clear = THREE.MathUtils.smoothstep(e, .45, .8); // 0 inside the grey, 1 in clear sky
+    skyU.top.value.copy(low.top).lerp(high.top, clear);
+    skyU.mid.value.copy(low.mid).lerp(high.mid, clear);
+    skyU.low.value.copy(low.low).lerp(high.low, clear);
+    skyU.sunAmt.value = clear;
+    fogC.copy(low.mid).lerp(high.mid, clear); scene.fog.color.copy(fogC);
+    scene.fog.near = 25 + clear * 35; scene.fog.far = 190 + clear * 150;
+    renderer.setClearColor(fogC);
+
+    cloudCol.copy(low.cloud).lerp(high.cloud, clear);
+    clouds.forEach(c => {
+      c.sp.position.x += c.drift * dt * (reduce ? .2 : 1);
+      if (c.sp.position.x > 140) c.sp.position.x -= 280;
+      c.sp.material.color.copy(cloudCol).multiplyScalar(.8 + .2 * THREE.MathUtils.clamp((c.y + 6) / 20, 0, 1));
+    });
+
+    birds.forEach((b, i) => {
+      const flap = Math.sin(t * 5 + i * .6) * .5;
+      const a = b.geometry.attributes.position;
+      a.setY(1, flap); a.setY(4, flap); a.needsUpdate = true;
+      b.position.set(camera.position.x + (i ? 1.6 : -1.6) + Math.sin(t * .4) * 2, camY + 1.5 + Math.sin(t * .7 + i) * .3, camera.position.z - 16);
+      b.rotation.set(.15, Math.PI, Math.sin(t * .4) * .15);
+    });
+
+    altEl.textContent = Math.round(e * 2400).toLocaleString('en') + ' m';
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
